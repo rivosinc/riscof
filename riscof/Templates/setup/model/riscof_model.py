@@ -106,6 +106,9 @@ class dutname(pluginTemplate):
       if "C" in ispec["ISA"]:
           self.isa += 'c'
 
+      if "_Ssqosid" in ispec["ISA"]:
+          self.isa += '_ssqosid'
+
       #TODO: The following assumes you are using the riscv-gcc toolchain. If
       #      not please change appropriately
       self.compile_cmd = self.compile_cmd+' -mabi='+('lp64 ' if 64 in ispec['supported_xlen'] else 'ilp32 ')
